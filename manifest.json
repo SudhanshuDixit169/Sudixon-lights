@@ -1,0 +1,61 @@
+{
+  "name": "Sudixon Brights Omnichannel Commerce Pro",
+  "short_name": "Sudixon Pro",
+  "description": "Premium lighting store with WhatsApp ordering, CRM, invoices, dispatch labels, loyalty and business tools.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#080706",
+  "theme_color": "#c9a24d",
+  "icons": [
+    {
+      "src": "images/Sudixon_logo7.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Shop Products",
+      "short_name": "Products",
+      "url": "index.html#products",
+      "description": "Open product catalogue"
+    },
+    {
+      "name": "Quotation Pro",
+      "short_name": "Quote",
+      "url": "pages/quotation-pro.html",
+      "description": "Create a quotation"
+    },
+    {
+      "name": "CRM Pipeline",
+      "short_name": "CRM",
+      "url": "pages/crm.html",
+      "description": "Review local leads"
+    },
+    {
+      "name": "Campaign Builder",
+      "short_name": "Campaign",
+      "url": "pages/campaign.html",
+      "description": "Generate offer copy"
+    },
+    {
+      "name": "Analytics",
+      "short_name": "Analytics",
+      "url": "pages/analytics.html",
+      "description": "Open analytics dashboard"
+    },
+    {
+      "name": "Inventory",
+      "short_name": "Stock",
+      "url": "pages/inventory.html",
+      "description": "Open stock manager"
+    },
+    {
+      "name": "Reviews",
+      "short_name": "Reviews",
+      "url": "pages/reviews.html",
+      "description": "Open review collector"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Local CRM dashboard for Sudixon Brights website leads and orders.">
+  <title>CRM Pipeline | Sudixon Brights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="announcement"><span>Sudixon Brights Enterprise Growth Suite</span><span>WhatsApp: +91 8178958394</span></div>
+  <header class="site-header">
+    <a class="brand" href="../index.html"><img src="../images/Sudixon_logo7.png" alt="Sudixon Brights" onerror="this.style.display='none'"><span><strong>Sudixon Brights</strong><small>Luxury Decorative Lighting</small></span></a>
+    <nav class="main-nav"><a href="../index.html#products">Products</a><a href="quotation-pro.html">Quotation Pro</a><a href="crm.html">CRM</a><a href="campaign.html">Campaign</a><a href="dealer.html">Dealer</a></nav>
+    <div class="header-actions"><a class="cart-open" href="../index.html#products">Shop</a></div>
+  </header>
+  
+  <main>
+    <section class="page-hero"><p class="kicker">CRM Pipeline</p><h1>Local lead <em>management dashboard</em></h1><p class="lead">Review website orders, inquiries, support tickets, campaign leads and project records saved locally in this browser.</p></section>
+    <section class="page-wrap">
+      <div class="inline-actions no-print"><button class="btn primary" onclick="renderCrmPage()">Refresh</button><button class="btn secondary" onclick="exportEnterpriseRecords()">Export CSV</button><button class="btn secondary" onclick="clearCrmRecords()">Clear Records</button></div><br>
+      <div class="crm-mini"><div class="crm-kpi"><strong id="crmLeadCount">0</strong><span>Total Records</span></div><div class="crm-kpi"><strong id="crmOrderCount">0</strong><span>Orders</span></div><div class="crm-kpi"><strong id="crmProjectCount">0</strong><span>Project Leads</span></div><div class="crm-kpi"><strong id="crmSupportCount">0</strong><span>Support</span></div></div><br>
+      <div class="crm-table-wrap"><table class="crm-table"><thead><tr><th>Date</th><th>Type</th><th>Score</th><th>Status</th><th>Name/Mobile</th><th>Details</th><th>Action</th></tr></thead><tbody id="crmRows"></tbody></table></div>
+    </section>
+  </main>
+
+  <footer><div class="footer-bottom"><span>© <span id="year"></span> Sudixon Brights</span><span>CRM Pipeline</span></div></footer>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/products.js"></script>
+  <script src="../assets/js/enterprise-suite.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  
+<script>
+function crmRecords(){return JSON.parse(localStorage.getItem('sudixon_business_records')||'[]');}
+function saveCrmRecords(list){localStorage.setItem('sudixon_business_records',JSON.stringify(list));}
+function scoreClass(s){return s>=75?'score-hot':s>=50?'score-warm':'score-cold'}
+function renderCrmPage(){
+  if(window.updateCrmPreview) updateCrmPreview();
+  const rows=crmRecords(); const tbody=document.getElementById('crmRows');
+  tbody.innerHTML=rows.length?rows.map((r,i)=>`<tr><td>${r.createdAt||'-'}</td><td>${r.type||'-'}</td><td class="${scoreClass(r.score||0)}">${r.score||'-'}</td><td><span class="status-pill">${r.status||'New'}</span></td><td>${r.name||'-'}<br>${r.mobile||r.phone||'-'}</td><td>${(r.requirement||r.need||r.details||JSON.stringify(r)).toString().slice(0,160)}</td><td><button class="small-btn" onclick="updateStatus(${i})">Status</button></td></tr>`).join(''):'<tr><td colspan="7" class="muted">No records found. Leads will appear here after forms are used.</td></tr>';
+}
+function updateStatus(i){const list=crmRecords(); const next=prompt('Status: New / Follow-up / Won / Lost', list[i].status||'New'); if(next){list[i].status=next; saveCrmRecords(list); renderCrmPage();}}
+function clearCrmRecords(){if(confirm('Clear all local CRM records?')){localStorage.removeItem('sudixon_business_records'); renderCrmPage();}}
+document.addEventListener('DOMContentLoaded',renderCrmPage);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sudixon Brights product detail page with images, variants, price and WhatsApp enquiry." />
+  <title>Product Detail | Sudixon Brights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html"><img src="../images/Sudixon_logo7.png" alt="Sudixon Brights" onerror="this.style.display='none'"><span><strong>Sudixon Brights</strong><small>Product Detail</small></span></a>
+    <nav class="main-nav"><a href="../index.html#products">Products</a><a href="../index.html#deals">Deals</a><a href="../index.html#costing">Budget Planner</a><a href="order-tracking.html">Track Order</a></nav>
+    <div class="header-actions"><a class="cart-open" href="../index.html#products">Back to Store</a></div>
+  </header>
+  <main class="product-detail-wrap">
+    <div id="productDetail"></div>
+  </main>
+  <footer><div class="footer-bottom"><span>© Sudixon Brights</span><span>Business Pro product detail page</span></div></footer>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/products.js"></script>
+  <script>
+    const C = window.STORE_CONFIG || {currency:'₹', whatsappNumber:'918178958394'};
+    const PRODUCTS = window.PRODUCTS || [];
+    const money = n => `${C.currency || '₹'}${Number(n||0).toLocaleString('en-IN')}`;
+    const imgPath = p => p && p.startsWith('images/') ? '../' + p : p;
+    const waUrl = txt => `https://wa.me/${C.whatsappNumber || '918178958394'}?text=${encodeURIComponent(txt)}`;
+    function getProduct(){
+      const id = new URLSearchParams(location.search).get('id');
+      return PRODUCTS.find(p=>p.id===id) || PRODUCTS[0];
+    }
+    function render(){
+      const p = getProduct();
+      if(!p){ document.getElementById('productDetail').innerHTML = '<div class="panel"><h1>No product found</h1><p>Please add products in assets/js/products.js.</p></div>'; return; }
+      document.title = `${p.name} | Sudixon Brights`;
+      const variants = (p.variants||['Standard']).map(v=>`<button class="variant" type="button" onclick="selectVariant(this)">${v}</button>`).join('');
+      document.getElementById('productDetail').innerHTML = `<section class="product-detail-grid">
+        <div class="detail-gallery"><img class="detail-main-img" id="detailMainImg" src="${imgPath(p.images[0])}" alt="${p.name}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'image-fallback',textContent:'${p.name.replace(/'/g,'')}'}))"><div class="detail-thumbs">${(p.images||[]).map(src=>`<img src="${imgPath(src)}" alt="${p.name}" onclick="document.getElementById('detailMainImg').src=this.src" onerror="this.style.display='none'">`).join('')}</div></div>
+        <div class="detail-info"><p class="kicker">${p.label}</p><h1>${p.name}</h1><p>${p.desc}</p><div class="quick-price">${money(p.price)} <span class="old">${money(p.oldPrice)}</span></div><div class="variant-wrap">${variants}</div><div class="detail-meta"><div><b>${p.rating} / 5</b>Customer Rating</div><div><b>${p.badge}</b>Product Tag</div><div><b>${(p.uses||[]).join(', ')}</b>Best For</div><div><b>WhatsApp</b>Stock confirmation</div></div><div class="detail-actions"><button class="btn primary" onclick="sendInquiry('${p.id}')">WhatsApp Inquiry</button><a class="btn secondary" href="../index.html#products">Add from Store Cart</a><button class="btn secondary" onclick="navigator.share?navigator.share({title:'${p.name}',text:'Check this Sudixon Brights product',url:location.href}):copyLink()">Share Product</button></div><p class="mini-note">Note: Confirm stock, variant, warranty and delivery before payment.</p></div>
+      </section>`;
+      const first = document.querySelector('.variant'); if(first) first.classList.add('active');
+      const schema = {"@context":"https://schema.org","@type":"Product","name":p.name,"description":p.desc,"image":(p.images||[]).map(imgPath),"brand":{"@type":"Brand","name":"Sudixon Brights"},"offers":{"@type":"Offer","priceCurrency":"INR","price":p.price,"availability":"https://schema.org/InStock"},"aggregateRating":{"@type":"AggregateRating","ratingValue":p.rating,"reviewCount":"100"}};
+      const s=document.createElement('script'); s.type='application/ld+json'; s.textContent=JSON.stringify(schema); document.head.appendChild(s);
+    }
+    function selectVariant(btn){ document.querySelectorAll('.variant').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+    function sendInquiry(id){ const p = PRODUCTS.find(x=>x.id===id); const variant = document.querySelector('.variant.active')?.textContent || 'Standard'; window.open(waUrl(`Hi Sudixon Brights, I am interested in ${p.name}.\nVariant: ${variant}\nPrice shown: ${money(p.price)}\nPlease confirm stock and delivery.`),'_blank'); }
+    function copyLink(){ navigator.clipboard?.writeText(location.href); alert('Product link copied.'); }
+    render();
+  </script>
+</body>
+</html>

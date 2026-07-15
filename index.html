@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sudixon Brights is a premium decorative lighting store for fairy lights, rope lights, neon flex, lamps, curtain lights, outdoor string lights and project/bulk lighting orders across India." />
+  <meta name="keywords" content="Sudixon Brights, decorative lights, fairy lights, rope lights, neon lights, curtain lights, outdoor lights, table lamps, lighting store India, WhatsApp lighting order" />
+  <meta name="theme-color" content="#080706" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="images/Sudixon_logo7.png" />
+  <meta property="og:title" content="Sudixon Brights | Premium Decorative Lighting" />
+  <meta property="og:description" content="Shop premium decorative lights with product pages, deal bundles, budget planner, FAQ, warranty support, WhatsApp checkout and bulk/project inquiry." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/Sudixon_logo7.png" />
+  <meta name="robots" content="index, follow" />
+  <title>Sudixon Brights | Visual Luxe Decorative Lighting Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/visual-luxe.css" />
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Store",
+    "name":"Sudixon Brights",
+    "description":"Premium decorative lighting store in India.",
+    "url":"https://example.com",
+    "telephone":"+91-8178958394",
+    "areaServed":"India",
+    "sameAs":["https://wa.me/918178958394"]
+  }
+  </script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="luxe-canvas" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <a class="skip-link" href="#products">Skip to products</a>
+
+  <div class="announcement" id="offerBar">
+    <span>Free shipping above ₹999</span>
+    <span>COD available</span>
+    <span>Pan India delivery</span>
+    <span id="countdownText">Festive offer live</span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Sudixon Brights home">
+      <img src="images/Sudixon_logo7.png" alt="Sudixon Brights logo" onerror="this.style.display='none'" />
+      <span>
+        <strong>Sudixon Brights</strong>
+        <small>Luxury Decorative Lighting</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#collections">Collections</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#products">Products</a>
+      <a href="#quote">Quotation</a>
+      <a href="#advisor">Glow Advisor</a>
+      <a href="#compare">Compare</a>
+      <a href="#bulk">Bulk Orders</a>
+      <a href="#growthSuite">Growth Suite</a>
+      <a href="#campaignTool">Campaign</a>
+      <a href="#automationSuite">Automation</a>
+      <a href="#reviewsTool">Reviews</a>
+      <a href="#omnichannelSuite">Omnichannel</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="round-btn" type="button" onclick="focusSearch()" aria-label="Search">⌕</button>
+      <button class="round-btn" type="button" onclick="toggleTheme()" aria-label="Toggle theme" id="themeBtn">☾</button>
+      <button class="round-btn" type="button" onclick="toggleWishlistPanel()" aria-label="Wishlist">♡ <b id="wishlistCount">0</b></button>
+      <button class="cart-open" type="button" onclick="openCart()">Cart <b id="cartCount">0</b></button>
+      <button class="menu-btn" type="button" onclick="toggleMobileNav()" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <aside class="mobile-nav" id="mobileNav">
+    <button type="button" onclick="toggleMobileNav(false)" aria-label="Close menu">×</button>
+    <a href="#home" onclick="toggleMobileNav(false)">Home</a>
+    <a href="#collections" onclick="toggleMobileNav(false)">Collections</a>
+    <a href="#products" onclick="toggleMobileNav(false)">Products</a>
+    <a href="#lookbook" onclick="toggleMobileNav(false)">Lookbook</a>
+    <a href="#quote" onclick="toggleMobileNav(false)">Quotation</a>
+    <a href="#advisor" onclick="toggleMobileNav(false)">Glow Advisor</a>
+    <a href="#compare" onclick="toggleMobileNav(false)">Compare</a>
+    <a href="#deals" onclick="toggleMobileNav(false)">Deals</a>
+    <a href="#costing" onclick="toggleMobileNav(false)">Budget Planner</a>
+    <a href="#faq" onclick="toggleMobileNav(false)">FAQ</a>
+    <a href="#support" onclick="toggleMobileNav(false)">Support</a>
+    <a href="#bulk" onclick="toggleMobileNav(false)">Bulk Orders</a>
+    <a href="#growthSuite" onclick="toggleMobileNav(false)">Growth Suite</a>
+    <a href="#campaignTool" onclick="toggleMobileNav(false)">Campaign</a>
+    <a href="#automationSuite" onclick="toggleMobileNav(false)">Automation Suite</a>
+    <a href="#reviewsTool" onclick="toggleMobileNav(false)">Reviews Tool</a>
+    <a href="#seoTool" onclick="toggleMobileNav(false)">SEO Tool</a>
+    <a href="#inventoryMini" onclick="toggleMobileNav(false)">Inventory</a>
+    <a href="#siteMeasure" onclick="toggleMobileNav(false)">Site Calculator</a>
+    <a href="#omnichannelSuite" onclick="toggleMobileNav(false)">Omnichannel Suite</a>
+    <a href="#abandonedCart" onclick="toggleMobileNav(false)">Abandoned Cart</a>
+    <a href="#loyaltyMini" onclick="toggleMobileNav(false)">Loyalty</a>
+    <a href="#contact" onclick="toggleMobileNav(false)">Contact</a>
+    <hr>
+    <a href="pages/shipping-policy.html">Shipping Policy</a>
+    <a href="pages/refund-policy.html">Return & Refund</a>
+    <a href="pages/privacy-policy.html">Privacy Policy</a>
+    <a href="pages/product.html">Product Detail Page</a>
+    <a href="pages/order-tracking.html">Order Tracking</a>
+    <a href="pages/admin.html">Admin Dashboard</a>
+    <a href="pages/crm.html">CRM Pipeline</a>
+    <a href="pages/quotation-pro.html">Quotation Pro</a>
+    <a href="pages/campaign.html">Campaign Builder</a>
+    <a href="pages/dealer.html">Dealer Inquiry</a>
+    <a href="pages/analytics.html">Analytics</a>
+    <a href="pages/inventory.html">Inventory Manager</a>
+    <a href="pages/reviews.html">Review Collector</a>
+    <a href="pages/seo-blog.html">SEO Blog Kit</a>
+    <a href="pages/social-content.html">Social Content</a>
+    <a href="pages/customer-portal.html">Customer Portal</a>
+    <a href="pages/invoice.html">Invoice Generator</a>
+    <a href="pages/shipping-labels.html">Shipping Labels</a>
+    <a href="pages/returns.html">Returns Desk</a>
+    <a href="pages/loyalty.html">Loyalty Manager</a>
+    <a href="pages/b2b-catalog.html">B2B Catalog</a>
+    <a href="pages/installation-scheduler.html">Installation Scheduler</a>
+  </aside>
+
+  <main id="home">
+    <section class="hero section-pad">
+      <div class="hero-copy reveal">
+        <p class="kicker">Visual Luxe Upgrade</p>
+        <h1>Premium Lights, <em>Beautifully Presented</em></h1>
+        <p class="lead">A visually refined luxury storefront with cinematic glow effects, elegant lookbook sections, beautiful product presentation, trust-led ordering and WhatsApp checkout.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#products">Shop Collection</a>
+          <a class="btn secondary" href="#quote">Create Quotation</a>
+          <a class="btn ghost" target="_blank" rel="noopener" id="expertWhatsApp">Consult Expert</a>
+        </div>
+        <div class="badges">
+          <span>Luxury Lookbook</span><span>Glow Mood Preview</span><span>Premium Product Cards</span><span>WhatsApp Checkout</span>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="glow-card main-card">
+          <img src="images/Outdoor String Light1.png" alt="Outdoor string lights" onerror="imageFallback(this,'Outdoor String Lights')">
+          <div><strong>Outdoor String Lights</strong><small>For terrace, garden, café and events</small></div>
+        </div>
+        <div class="glow-card float-card">
+          <img src="images/neon-strip-light.png" alt="Neon strip light" onerror="imageFallback(this,'Neon Flex')">
+          <div><strong>Neon Flex</strong><small>Accent wall glow</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-bar">
+      <div><strong>5000+</strong><span>Happy Customers</span></div>
+      <div><strong>200+</strong><span>Lighting Products</span></div>
+      <div><strong>4.9★</strong><span>Average Rating</span></div>
+      <div><strong>24h</strong><span>Dispatch Support</span></div>
+    </section>
+
+
+
+
+
+    <section class="beauty-marquee" aria-label="Lighting moods">
+      <div class="beauty-track">
+        <span>✦ Warm Gold Glow</span><span>✦ Café Ambience</span><span>✦ Festive Décor</span><span>✦ Balcony Magic</span><span>✦ Premium Gift Lighting</span><span>✦ Outdoor Celebration</span>
+      </div>
+    </section>
+
+    <section class="section-pad luxe-lookbook" id="lookbook">
+      <div class="section-head reveal">
+        <p class="kicker">Visual Lookbook</p>
+        <h2>Beautiful lighting <em>for every mood</em></h2>
+        <p>A premium inspiration gallery to help customers imagine the products in bedrooms, balconies, cafés and festive setups.</p>
+      </div>
+      <div class="lookbook-grid reveal">
+        <article class="luxe-scene scene-large">
+          <img src="images/Outdoor String Light1.png" alt="Garden and terrace string lights" onerror="imageFallback(this,'Garden Glow')">
+          <div class="scene-copy"><span>Outdoor Mood</span><h3>Garden Glow Evenings</h3><p>Perfect for terraces, cafés, farmhouses and open-air celebrations.</p><a class="btn secondary" href="#products">Shop Outdoor</a></div>
+        </article>
+        <article class="luxe-scene">
+          <img src="images/star-light.png" alt="Fairy lights" onerror="imageFallback(this,'Fairy Lights')">
+          <div class="scene-copy"><span>Bedroom Mood</span><h3>Soft Starfall Corners</h3><p>Warm, soft and romantic decoration for cozy interiors.</p></div>
+        </article>
+        <article class="luxe-scene">
+          <img src="images/neon-strip-light.png" alt="Neon LED strip" onerror="imageFallback(this,'Neon Glow')">
+          <div class="scene-copy"><span>Accent Mood</span><h3>Neon Wall Statement</h3><p>Highlight walls, counters, signage and photo spots.</p></div>
+        </article>
+        <article class="luxe-scene scene-wide">
+          <img src="images/Crystal_Curtain_Light1.png" alt="Crystal curtain lights" onerror="imageFallback(this,'Curtain Light')">
+          <div class="scene-copy"><span>Festive Mood</span><h3>Crystal Curtain Sparkle</h3><p>Premium backdrop lighting for entrances, windows and celebrations.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-pad glow-styler" id="glowStyler">
+      <div class="glow-styler-copy reveal">
+        <p class="kicker">Glow Mood Studio</p>
+        <h2>Let customers <em>feel the ambience</em></h2>
+        <p>Customers can preview the visual mood before ordering. This section increases confidence for home, café and event lighting purchases.</p>
+        <div class="mood-buttons" role="group" aria-label="Choose lighting mood">
+          <button class="active" type="button" onclick="applyLuxeMood('warm', this)">Warm Gold</button>
+          <button type="button" onclick="applyLuxeMood('rose', this)">Rose Party</button>
+          <button type="button" onclick="applyLuxeMood('aqua', this)">Aqua Neon</button>
+          <button type="button" onclick="applyLuxeMood('garden', this)">Garden Night</button>
+        </div>
+        <div class="inline-actions"><a class="btn primary" href="#products">Choose Products</a><a class="btn ghost" href="#bulk">Ask for Styling Help</a></div>
+      </div>
+      <div class="luxe-room-preview reveal" id="luxeRoomPreview">
+        <div class="room-wall"><span></span><span></span><span></span></div>
+        <div class="room-sofa"></div>
+        <div class="room-lamp"></div>
+        <div class="room-table"></div>
+        <p>Live Mood Preview</p>
+      </div>
+    </section>
+
+    <section class="section-pad premium-services" id="visualServices">
+      <div class="section-head reveal">
+        <p class="kicker">Premium Buying Experience</p>
+        <h2>More trust, more beauty, <em>more conversions</em></h2>
+      </div>
+      <div class="premium-grid reveal">
+        <div class="premium-card"><span>✦</span><h3>Free Styling Suggestion</h3><p>Customers can share room photos or site size and receive quick product guidance on WhatsApp.</p></div>
+        <div class="premium-card"><span>◆</span><h3>Theme-wise Product Selling</h3><p>Sell by moods such as cozy bedroom, café ambience, festive décor, terrace party and showroom glow.</p></div>
+        <div class="premium-card"><span>✺</span><h3>Premium Packaging Note</h3><p>Add gift-ready and safe-delivery messaging to make the brand feel more reliable and high-value.</p></div>
+        <div class="premium-card"><span>☽</span><h3>After-Sales Support</h3><p>Warranty, installation and replacement guidance remain visible through customer support pages.</p></div>
+      </div>
+    </section>
+
+
+    <section class="section-pad" id="deals">
+      <div class="section-head reveal">
+        <p class="kicker">Enterprise Deals</p>
+        <h2>Ready-made <em>lighting bundles</em></h2>
+        <p>Use bundle offers to increase order value for bedrooms, balconies, cafés and festive/event setups.</p>
+      </div>
+      <div class="deal-grid reveal" id="dealGrid"></div>
+    </section>
+
+    <section class="section-pad" id="collections">
+      <div class="section-head reveal">
+        <p class="kicker">Shop by Use</p>
+        <h2>Find the right <em>lighting mood</em></h2>
+        <p>Click any collection to filter suitable products instantly.</p>
+      </div>
+      <div class="collection-grid" id="collectionGrid"></div>
+    </section>
+
+    <section class="section-pad products-section" id="products">
+      <div class="section-head reveal">
+        <p class="kicker">Product Catalogue</p>
+        <h2>Featured <em>Lighting</em></h2>
+        <p>Products are controlled from <code>assets/js/products.js</code>, so future editing is easy.</p>
+      </div>
+
+      <div class="shop-toolbar reveal">
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="Search fairy, rope, neon, lamps…" oninput="renderProducts()">
+          <button type="button" onclick="clearSearch()">×</button>
+        </div>
+        <select id="categoryFilter" onchange="renderProducts()" aria-label="Filter by category"></select>
+        <select id="sortSelect" onchange="renderProducts()" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Best Rating</option>
+          <option value="name">Name A-Z</option>
+        </select>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState">No products found. Try another search or category.</div>
+    </section>
+
+    <section class="section-pad" id="advisor">
+      <div class="section-head reveal">
+        <p class="kicker">Glow Advisor</p>
+        <h2>Smart product <em>recommendation</em></h2>
+        <p>Select your space, mood and budget. The website will suggest suitable lights and prepare a WhatsApp inquiry.</p>
+      </div>
+      <div class="advisor-grid reveal">
+        <div class="panel advisor-panel">
+          <label>Space Type
+            <select id="advisorSpace">
+              <option value="bedroom">Bedroom</option>
+              <option value="balcony">Balcony / Terrace</option>
+              <option value="cafe">Café / Restaurant</option>
+              <option value="event">Event / Wedding</option>
+              <option value="pooja">Pooja / Festive</option>
+            </select>
+          </label>
+          <label>Preferred Mood
+            <select id="advisorMood">
+              <option value="warm">Warm & Cozy</option>
+              <option value="premium">Premium Highlight</option>
+              <option value="color">Colorful / RGB</option>
+              <option value="outdoor">Outdoor Friendly</option>
+            </select>
+          </label>
+          <label>Budget Range
+            <select id="advisorBudget">
+              <option value="1000">Below ₹1,000</option>
+              <option value="2500">₹1,000 – ₹2,500</option>
+              <option value="5000">₹2,500 – ₹5,000</option>
+              <option value="10000">Above ₹5,000</option>
+            </select>
+          </label>
+          <button class="btn primary" type="button" onclick="recommendProducts()">Suggest Lights</button>
+        </div>
+        <div class="advisor-result" id="advisorResult">
+          <strong>Your recommendation will appear here.</strong>
+          <span>Use this for customers who are confused about which light to buy.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="compare">
+      <div class="section-head reveal">
+        <p class="kicker">Product Compare</p>
+        <h2>Compare before <em>buying</em></h2>
+        <p>Add up to 3 products from the product cards and compare price, category, use and rating.</p>
+      </div>
+      <div class="compare-box reveal" id="compareBox">
+        <div class="empty-compare">No products added for comparison yet.</div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="recently">
+      <div class="section-head reveal">
+        <p class="kicker">Recently Viewed</p>
+        <h2>Customer browsing <em>memory</em></h2>
+        <p>Recently viewed products are saved in the browser for easy return visits.</p>
+      </div>
+      <div class="mini-product-grid reveal" id="recentGrid"></div>
+    </section>
+
+
+    <section class="section-pad split" id="quote">
+      <div class="panel reveal">
+        <p class="kicker">Smart Quotation</p>
+        <h2>Create quick quote</h2>
+        <p>Select a project type and approximate area. The system will recommend a basic decorative lighting quantity and allow WhatsApp inquiry.</p>
+        <div class="form-grid">
+          <label>Project Type
+            <select id="quoteType">
+              <option value="home">Home / Bedroom</option>
+              <option value="balcony">Balcony / Terrace</option>
+              <option value="cafe">Café / Restaurant</option>
+              <option value="event">Event / Wedding</option>
+              <option value="pooja">Pooja / Festive Setup</option>
+            </select>
+          </label>
+          <label>Approx. Area / Running Meter
+            <input id="quoteArea" type="number" min="1" value="100" placeholder="Example: 100">
+          </label>
+        </div>
+        <button class="btn primary" type="button" onclick="generateQuickQuote()">Generate Suggestion</button>
+        <div class="quote-result" id="quoteResult"></div>
+      </div>
+
+      <div class="panel reveal">
+        <p class="kicker">Payment Ready Section</p>
+        <h2>UPI / QR Placeholder</h2>
+        <p>Add your actual UPI ID and QR image later inside <code>assets/js/config.js</code>. This keeps the website payment-ready without hardcoding sensitive details.</p>
+        <div class="upi-box">
+          <div class="qr-placeholder">QR</div>
+          <div>
+            <strong id="upiDisplay">yourupi@bank</strong>
+            <span>Customers can pay after WhatsApp confirmation.</span>
+            <small>Recommended: confirm stock and delivery before asking payment.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="bulk">
+      <div class="bulk-box reveal">
+        <div>
+          <p class="kicker">Projects & Bulk Orders</p>
+          <h2>Need lights for café, terrace, wedding, showroom or building façade?</h2>
+          <p>Send a structured inquiry with project type, city, quantity and target budget directly to WhatsApp.</p>
+        </div>
+        <form class="bulk-form" onsubmit="sendBulkInquiry(event)">
+          <input id="bulkName" placeholder="Your Name" required>
+          <input id="bulkCity" placeholder="City / Site Location" required>
+          <select id="bulkType"><option>Café / Restaurant</option><option>Wedding / Event</option><option>Home / Balcony</option><option>Showroom / Retail</option><option>Outdoor / Garden</option></select>
+          <input id="bulkBudget" placeholder="Approx. Budget">
+          <textarea id="bulkRequirement" placeholder="Brief requirement"></textarea>
+          <button class="btn primary" type="submit">Send Bulk Inquiry</button>
+        </form>
+      </div>
+    </section>
+
+
+    <section class="section-pad catalog-cta" id="catalog">
+      <div class="catalog-card reveal">
+        <div>
+          <p class="kicker">Catalogue Request</p>
+          <h2>Send catalogue request on WhatsApp</h2>
+          <p>Use this to capture serious customers who want the latest catalogue, bulk rate or product list.</p>
+        </div>
+        <form onsubmit="requestCatalog(event)">
+          <input id="catalogName" placeholder="Customer Name" required>
+          <input id="catalogMobile" placeholder="Mobile Number" required>
+          <select id="catalogNeed"><option>Retail Catalogue</option><option>Bulk Price List</option><option>Decor / Event Catalogue</option><option>Café / Outdoor Catalogue</option></select>
+          <button class="btn primary" type="submit">Request Catalogue</button>
+        </form>
+      </div>
+    </section>
+
+
+
+    <section class="section-pad" id="costing">
+      <div class="section-head reveal">
+        <p class="kicker">Budget Planner</p>
+        <h2>Estimate customer <em>lighting budget</em></h2>
+        <p>Enter space details to prepare a quick recommendation and WhatsApp quotation lead.</p>
+      </div>
+      <div class="planner-grid reveal">
+        <div class="panel planner-panel">
+          <label>Space / Project
+            <select id="plannerSpace">
+              <option value="bedroom">Bedroom / Room Decor</option>
+              <option value="balcony">Balcony / Terrace</option>
+              <option value="cafe">Café / Restaurant</option>
+              <option value="event">Event / Wedding Backdrop</option>
+              <option value="outdoor">Outdoor / Garden</option>
+            </select>
+          </label>
+          <label>Length / Area
+            <input id="plannerMeasure" type="number" min="1" value="50" placeholder="Example: 50">
+          </label>
+          <label>Customer Budget
+            <input id="plannerBudget" type="number" min="1" value="2500" placeholder="Example: 2500">
+          </label>
+          <label>Required Finish
+            <select id="plannerFinish">
+              <option value="warm">Warm White</option>
+              <option value="rgb">RGB / Multicolor</option>
+              <option value="premium">Premium Decorative</option>
+              <option value="outdoor">Outdoor Friendly</option>
+            </select>
+          </label>
+          <button class="btn primary" type="button" onclick="calculateLightingBudget()">Calculate Budget</button>
+        </div>
+        <div class="planner-result" id="plannerResult">
+          <strong>Budget result will appear here.</strong>
+          <span>This is a quick sales estimate. Final quantity and rate can be confirmed on WhatsApp.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="callback">
+      <div class="callback-card reveal">
+        <div>
+          <p class="kicker">Lead Capture</p>
+          <h2>Request a callback / design help</h2>
+          <p>Capture customers who are not ready to checkout but want help with selection, installation or bulk pricing.</p>
+        </div>
+        <form onsubmit="sendCallbackRequest(event)">
+          <input id="cbName" placeholder="Customer Name" required>
+          <input id="cbMobile" placeholder="Mobile Number" required>
+          <input id="cbCity" placeholder="City / Site Location">
+          <select id="cbNeed"><option>Need Product Suggestion</option><option>Bulk / Project Rate</option><option>Installation Guidance</option><option>Catalogue and Price List</option></select>
+          <textarea id="cbMessage" placeholder="Brief requirement"></textarea>
+          <button class="btn primary" type="submit">Send Callback Request</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section-pad" id="faq">
+      <div class="section-head reveal">
+        <p class="kicker">Customer FAQ</p>
+        <h2>Answer common <em>buying questions</em></h2>
+        <p>Search COD, delivery, warranty, outdoor use, return and bulk order questions.</p>
+      </div>
+      <div class="faq-shell reveal">
+        <div class="search-box faq-search">
+          <input id="faqSearch" type="search" placeholder="Search FAQ..." oninput="renderFAQ()">
+          <button type="button" onclick="document.getElementById('faqSearch').value='';renderFAQ();">×</button>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="support">
+      <div class="support-grid reveal">
+        <div class="panel">
+          <p class="kicker">After-Sales Support</p>
+          <h2>Warranty / damaged product help</h2>
+          <p>Customers can create a structured WhatsApp support message with order details, issue type and product name.</p>
+          <form class="support-form" onsubmit="sendSupportTicket(event)">
+            <input id="supportName" placeholder="Customer Name" required>
+            <input id="supportMobile" placeholder="Mobile Number" required>
+            <input id="supportOrder" placeholder="Order / Invoice No. if available">
+            <select id="supportIssue"><option>Product not working</option><option>Damaged in delivery</option><option>Wrong item received</option><option>Installation guidance required</option><option>Other issue</option></select>
+            <textarea id="supportMessage" placeholder="Issue details" required></textarea>
+            <button class="btn primary" type="submit">Send Support Request</button>
+          </form>
+        </div>
+        <div class="panel app-panel">
+          <p class="kicker">PWA App</p>
+          <h2>Install website like an app</h2>
+          <p>The website already includes PWA files. Customers can add it to mobile home screen for quick repeat orders.</p>
+          <ul class="feature-list">
+            <li>Offline fallback page</li>
+            <li>App icon support</li>
+            <li>Fast repeat visits</li>
+            <li>Better mobile experience</li>
+          </ul>
+          <button class="btn secondary" type="button" onclick="showInstallHelp()">How to Install</button>
+          <div class="install-note" id="installNote"></div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="section-pad" id="growthSuite">
+      <div class="section-head reveal">
+        <p class="kicker">Enterprise Growth Suite</p>
+        <h2>Tools for <em>sales, leads & projects</em></h2>
+        <p>This upgrade adds business tools beyond a normal product website: CRM pipeline, quotation builder, campaign generator, dealer inquiry and project calculator.</p>
+      </div>
+      <div class="suite-grid reveal">
+        <a class="suite-card" href="pages/crm.html">
+          <span class="suite-icon">📊</span>
+          <strong>CRM Pipeline</strong>
+          <small>View, score, update and export leads saved from website forms.</small>
+        </a>
+        <a class="suite-card" href="pages/quotation-pro.html">
+          <span class="suite-icon">🧾</span>
+          <strong>Quotation Pro</strong>
+          <small>Create editable lighting quotations with GST, discount and print option.</small>
+        </a>
+        <a class="suite-card" href="pages/campaign.html">
+          <span class="suite-icon">📣</span>
+          <strong>Campaign Builder</strong>
+          <small>Generate WhatsApp festival, clearance, bulk and launch offer messages.</small>
+        </a>
+        <a class="suite-card" href="pages/dealer.html">
+          <span class="suite-icon">🤝</span>
+          <strong>Dealer / Franchise</strong>
+          <small>Capture distributor, dealer and reseller inquiries professionally.</small>
+        </a>
+      </div>
+    </section>
+
+    <section class="section-pad tool-slab" id="campaignTool">
+      <div class="section-head reveal">
+        <p class="kicker">Marketing Automation</p>
+        <h2>Instant WhatsApp <em>campaign message</em></h2>
+        <p>Prepare a clean promotional message for festive offers, launch deals, bulk orders or room makeover campaigns.</p>
+      </div>
+      <div class="tool-grid reveal">
+        <div class="panel tool-panel">
+          <label>Campaign Type
+            <select id="campaignType">
+              <option value="Festive Decoration Offer">Festive Decoration Offer</option>
+              <option value="Bedroom Makeover Offer">Bedroom Makeover Offer</option>
+              <option value="Balcony & Terrace Lights">Balcony & Terrace Lights</option>
+              <option value="Cafe / Restaurant Bulk Deal">Cafe / Restaurant Bulk Deal</option>
+              <option value="Clearance Sale">Clearance Sale</option>
+            </select>
+          </label>
+          <label>Discount / Offer
+            <input id="campaignOffer" value="10% OFF + Free Shipping Above ₹999">
+          </label>
+          <label>Target City / Audience
+            <input id="campaignAudience" value="Delhi NCR customers">
+          </label>
+          <label>Featured Product
+            <select id="campaignProduct"></select>
+          </label>
+          <button class="btn primary" type="button" onclick="generateCampaignCopy()">Generate Campaign</button>
+        </div>
+        <div class="panel result-panel">
+          <p class="kicker">Generated Copy</p>
+          <textarea id="campaignResult" readonly placeholder="Your campaign text will appear here..."></textarea>
+          <div class="inline-actions">
+            <button class="btn secondary" type="button" onclick="copyCampaignText()">Copy Text</button>
+            <button class="btn primary" type="button" onclick="sendCampaignWhatsApp()">Send to WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="siteMeasure">
+      <div class="section-head reveal">
+        <p class="kicker">Project Site Calculator</p>
+        <h2>Quick lighting <em>quantity estimate</em></h2>
+        <p>For homes, balconies, cafés and events, this calculator prepares a practical starting estimate for discussion.</p>
+      </div>
+      <div class="tool-grid reveal">
+        <div class="panel tool-panel">
+          <label>Site Type
+            <select id="measureType">
+              <option value="bedroom">Bedroom / Room</option>
+              <option value="balcony">Balcony / Terrace</option>
+              <option value="cafe">Cafe / Restaurant</option>
+              <option value="event">Event / Wedding Backdrop</option>
+            </select>
+          </label>
+          <div class="form-grid small">
+            <label>Length / Running Meter
+              <input id="measureLength" type="number" value="20" min="1">
+            </label>
+            <label>Width / Height
+              <input id="measureWidth" type="number" value="10" min="1">
+            </label>
+          </div>
+          <label>Preferred Finish
+            <select id="measureFinish">
+              <option value="warm">Warm White</option>
+              <option value="rgb">RGB / Multicolor</option>
+              <option value="outdoor">Outdoor / Waterproof</option>
+              <option value="premium">Premium Decorative</option>
+            </select>
+          </label>
+          <button class="btn primary" type="button" onclick="calculateSiteMeasure()">Calculate</button>
+        </div>
+        <div class="panel result-panel" id="measureResult">
+          <p class="muted">Enter site details and click Calculate.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="leadCRM">
+      <div class="section-head reveal">
+        <p class="kicker">CRM Preview</p>
+        <h2>Website lead <em>pipeline snapshot</em></h2>
+        <p>Orders, callbacks, bulk inquiries, support tickets and campaign leads are saved locally in the browser for quick review/export.</p>
+      </div>
+      <div class="crm-mini reveal">
+        <div class="crm-kpi"><strong id="crmLeadCount">0</strong><span>Total Records</span></div>
+        <div class="crm-kpi"><strong id="crmOrderCount">0</strong><span>Orders</span></div>
+        <div class="crm-kpi"><strong id="crmProjectCount">0</strong><span>Project/Bulk Leads</span></div>
+        <div class="crm-kpi"><strong id="crmSupportCount">0</strong><span>Support Tickets</span></div>
+      </div>
+      <div class="inline-actions reveal center-actions">
+        <a class="btn primary" href="pages/crm.html">Open CRM Pipeline</a>
+        <button class="btn secondary" type="button" onclick="exportEnterpriseRecords()">Export Lead CSV</button>
+      </div>
+    </section>
+
+
+    <section class="section-pad" id="automationSuite">
+      <div class="section-head reveal">
+        <p class="kicker">Automation Pro Suite</p>
+        <h2>Marketing, stock and service <em>automation</em></h2>
+        <p>This upgrade adds practical tools to help the business generate leads, manage stock, collect reviews, write SEO content and check growth numbers without changing the main catalogue.</p>
+      </div>
+      <div class="automation-grid reveal">
+        <a class="automation-card" href="pages/analytics.html">
+          <span>📊</span><strong>Analytics Dashboard</strong><small>Track local leads, orders, quote requests and conversion indicators.</small>
+        </a>
+        <a class="automation-card" href="pages/inventory.html">
+          <span>📦</span><strong>Inventory Manager</strong><small>Maintain stock quantity, reorder level, purchase cost and export CSV.</small>
+        </a>
+        <a class="automation-card" href="pages/reviews.html">
+          <span>⭐</span><strong>Review Collector</strong><small>Save customer reviews and prepare testimonial content for the website.</small>
+        </a>
+        <a class="automation-card" href="pages/seo-blog.html">
+          <span>🔎</span><strong>SEO Blog Kit</strong><small>Generate product blog ideas, meta tags and local search copy.</small>
+        </a>
+        <a class="automation-card" href="pages/social-content.html">
+          <span>📱</span><strong>Social Content Planner</strong><small>Create WhatsApp, Instagram and festive campaign captions.</small>
+        </a>
+        <a class="automation-card" href="pages/customer-portal.html">
+          <span>🎧</span><strong>Customer Portal</strong><small>Quick customer self-service for support, warranty and order inquiry.</small>
+        </a>
+      </div>
+    </section>
+
+    <section class="section-pad" id="seoTool">
+      <div class="section-head reveal">
+        <p class="kicker">SEO Copy Generator</p>
+        <h2>Create search-friendly <em>product content</em></h2>
+        <p>Select a product and use case to instantly generate a title, meta description, keywords and social caption.</p>
+      </div>
+      <div class="tool-panel reveal">
+        <div class="form-grid">
+          <label>Product<select id="seoProduct"></select></label>
+          <label>Target Use<select id="seoUse"><option>Bedroom Decoration</option><option>Balcony Lighting</option><option>Café Ambience</option><option>Festive Decoration</option><option>Outdoor Event</option></select></label>
+          <label>City / Market<input id="seoCity" value="India" placeholder="Delhi, Noida, Mumbai"></label>
+        </div>
+        <button class="btn primary" type="button" onclick="generateSeoCopy()">Generate SEO Copy</button>
+        <textarea id="seoOutput" readonly placeholder="SEO copy will appear here..."></textarea>
+      </div>
+    </section>
+
+    <section class="section-pad" id="reviewsTool">
+      <div class="section-head reveal">
+        <p class="kicker">Review Collector</p>
+        <h2>Turn buyers into <em>trust signals</em></h2>
+        <p>Record customer review details locally, export them later, and prepare clean testimonial text for website or social media.</p>
+      </div>
+      <div class="split-tools reveal">
+        <form class="tool-panel" onsubmit="saveHomeReview(event)">
+          <input id="homeReviewName" placeholder="Customer Name" required>
+          <input id="homeReviewCity" placeholder="City">
+          <select id="homeReviewRating"><option value="5">5 Star</option><option value="4">4 Star</option><option value="3">3 Star</option></select>
+          <textarea id="homeReviewText" placeholder="Review text" required></textarea>
+          <button class="btn primary" type="submit">Save Review</button>
+        </form>
+        <div class="tool-panel">
+          <h3>Latest Reviews</h3>
+          <div id="homeReviewsList" class="mini-list">No reviews saved yet.</div>
+          <div class="inline-actions"><a class="btn secondary" href="pages/reviews.html">Open Review Manager</a><button class="btn ghost" onclick="exportReviewsCsv()" type="button">Export Reviews</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="inventoryMini">
+      <div class="section-head reveal">
+        <p class="kicker">Inventory Snapshot</p>
+        <h2>Stock and reorder <em>control</em></h2>
+        <p>Maintain basic stock records in the browser and identify low-stock products before running campaigns.</p>
+      </div>
+      <div class="crm-mini reveal" id="inventoryKpis">
+        <div class="crm-kpi"><strong id="invTotalProducts">0</strong><span>Products</span></div>
+        <div class="crm-kpi"><strong id="invUnits">0</strong><span>Total Units</span></div>
+        <div class="crm-kpi"><strong id="invLowStock">0</strong><span>Low Stock</span></div>
+        <div class="crm-kpi"><strong id="invValue">₹0</strong><span>Stock Value</span></div>
+      </div>
+      <div class="inline-actions reveal center-actions">
+        <a class="btn primary" href="pages/inventory.html">Open Inventory Manager</a>
+        <button class="btn secondary" type="button" onclick="seedInventoryFromProducts()">Create Stock Template</button>
+      </div>
+    </section>
+
+    <section class="section-pad" id="profitTool">
+      <div class="section-head reveal">
+        <p class="kicker">Margin Planner</p>
+        <h2>Check deal profitability <em>before discount</em></h2>
+        <p>Use this mini calculator before offering coupon, delivery discount or bulk pricing.</p>
+      </div>
+      <div class="tool-panel reveal">
+        <div class="form-grid">
+          <label>Selling Price<input id="marginSell" type="number" value="999"></label>
+          <label>Purchase Cost<input id="marginCost" type="number" value="520"></label>
+          <label>Delivery / Packaging<input id="marginDelivery" type="number" value="99"></label>
+          <label>Discount<input id="marginDiscount" type="number" value="0"></label>
+        </div>
+        <button class="btn primary" type="button" onclick="calculateMargin()">Calculate Margin</button>
+        <div id="marginResult" class="estimate-card">Enter values and calculate.</div>
+      </div>
+    </section>
+
+
+
+    <section class="section-pad" id="omnichannelSuite">
+      <div class="section-head reveal">
+        <p class="kicker">Omnichannel Commerce Pro</p>
+        <h2>Operate sales, dispatch and support <em>from one website</em></h2>
+        <p>This upgrade adds practical business tools for invoice creation, shipping labels, returns, loyalty points, B2B catalog sharing and installation scheduling.</p>
+      </div>
+      <div class="automation-grid omnichannel-grid reveal">
+        <a class="automation-card" href="pages/invoice.html">
+          <span>🧾</span><strong>Invoice Generator</strong><small>Create printable proforma invoices with GST, discount, delivery and WhatsApp sharing.</small>
+        </a>
+        <a class="automation-card" href="pages/shipping-labels.html">
+          <span>🚚</span><strong>Dispatch Labels</strong><small>Generate printable courier labels and dispatch checklists for packaging teams.</small>
+        </a>
+        <a class="automation-card" href="pages/returns.html">
+          <span>↩️</span><strong>Returns Desk</strong><small>Prepare return, exchange and damaged-product support requests in a clean format.</small>
+        </a>
+        <a class="automation-card" href="pages/loyalty.html">
+          <span>🎁</span><strong>Loyalty Manager</strong><small>Record repeat customers, purchase amount, reward points and export loyalty CSV.</small>
+        </a>
+        <a class="automation-card" href="pages/b2b-catalog.html">
+          <span>🏬</span><strong>B2B Catalog</strong><small>Create dealer/project catalogue text with MOQ, wholesale margin and category filter.</small>
+        </a>
+        <a class="automation-card" href="pages/installation-scheduler.html">
+          <span>🛠️</span><strong>Installation Scheduler</strong><small>Schedule site visits, installation slots and WhatsApp confirmation messages.</small>
+        </a>
+      </div>
+    </section>
+
+    <section class="section-pad tool-slab" id="abandonedCart">
+      <div class="section-head reveal">
+        <p class="kicker">Recovery Message Builder</p>
+        <h2>Convert pending carts into <em>WhatsApp follow-ups</em></h2>
+        <p>Generate a polite follow-up message for customers who asked for products but did not complete the order.</p>
+      </div>
+      <div class="tool-grid reveal">
+        <div class="tool-panel">
+          <label>Customer Name<input id="abName" placeholder="Customer name"></label>
+          <label>Mobile Number<input id="abMobile" placeholder="WhatsApp number"></label>
+          <label>Interested Product<select id="abProduct"></select></label>
+          <label>Approx. Cart Value<input id="abValue" type="number" value="999"></label>
+          <label>Offer / Coupon<input id="abOffer" value="SUDIXON10"></label>
+          <button class="btn primary" type="button" onclick="generateAbandonedCart()">Generate Follow-up</button>
+        </div>
+        <div class="tool-panel result-panel">
+          <textarea id="abOutput" readonly placeholder="Generated WhatsApp follow-up will appear here..."></textarea>
+          <div class="inline-actions">
+            <button class="btn secondary" type="button" onclick="copyOmniText('abOutput')">Copy</button>
+            <button class="btn primary" type="button" onclick="sendAbandonedCartWhatsApp()">Send on WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="loyaltyMini">
+      <div class="section-head reveal">
+        <p class="kicker">Loyalty Snapshot</p>
+        <h2>Reward repeat buyers with <em>simple points</em></h2>
+        <p>Quickly register a purchase and estimate reward points. Full manager is available in the Loyalty page.</p>
+      </div>
+      <div class="split-tools reveal">
+        <form class="tool-panel" onsubmit="saveMiniLoyalty(event)">
+          <input id="loyalName" placeholder="Customer Name" required>
+          <input id="loyalMobile" placeholder="Mobile Number" required>
+          <input id="loyalAmount" type="number" placeholder="Purchase Amount" value="999" required>
+          <button class="btn primary" type="submit">Save Loyalty Purchase</button>
+        </form>
+        <div class="tool-panel">
+          <h3>Loyalty Summary</h3>
+          <div class="crm-mini mini-crm-grid">
+            <div class="crm-kpi"><strong id="loyalCustomers">0</strong><span>Customers</span></div>
+            <div class="crm-kpi"><strong id="loyalPoints">0</strong><span>Total Points</span></div>
+          </div>
+          <div id="loyalMiniList" class="mini-list">No loyalty records saved yet.</div>
+          <div class="inline-actions"><a class="btn secondary" href="pages/loyalty.html">Open Loyalty Manager</a><button class="btn ghost" type="button" onclick="exportLoyaltyCsv()">Export CSV</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="policies">
+      <div class="section-head reveal">
+        <p class="kicker">Trust & Policies</p>
+        <h2>Launch-ready <em>customer assurance</em></h2>
+      </div>
+      <div class="policy-grid reveal">
+        <a href="pages/shipping-policy.html"><strong>Shipping Policy</strong><span>Delivery timelines, charges and dispatch process.</span></a>
+        <a href="pages/refund-policy.html"><strong>Return & Refund</strong><span>Returns, damaged product support and refund notes.</span></a>
+        <a href="pages/privacy-policy.html"><strong>Privacy Policy</strong><span>Customer data and WhatsApp order handling.</span></a>
+        <a href="pages/terms-conditions.html"><strong>Terms & Conditions</strong><span>General website and order terms.</span></a>
+      </div>
+    </section>
+
+    <section class="section-pad contact" id="contact">
+      <div class="section-head reveal">
+        <p class="kicker">Contact</p>
+        <h2>Talk to <em>Sudixon Brights</em></h2>
+        <p>Use the form below to create a clean WhatsApp message.</p>
+      </div>
+      <form class="contact-form reveal" onsubmit="sendContact(event)">
+        <input id="contactName" placeholder="Name" required>
+        <input id="contactMobile" placeholder="Mobile Number" required>
+        <input id="contactCity" placeholder="City">
+        <textarea id="contactMessage" placeholder="Your requirement" required></textarea>
+        <button class="btn primary" type="submit">Send on WhatsApp</button>
+      </form>
+    </section>
+  </main>
+
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <div><strong>Your Cart</strong><span id="cartMiniText">0 items</span></div>
+      <button type="button" onclick="closeCart()">×</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="customer-box">
+      <h3>Customer Details</h3>
+      <input id="custName" placeholder="Customer Name">
+      <input id="custMobile" placeholder="Mobile Number">
+      <textarea id="custAddress" placeholder="Full Address"></textarea>
+      <div class="form-grid small">
+        <input id="custCity" placeholder="City">
+        <input id="custPin" placeholder="PIN Code" oninput="updateCart()">
+      </div>
+      <div class="coupon-row">
+        <input id="couponInput" placeholder="Coupon: SUDIXON10 / FIRSTLIGHT">
+        <button type="button" onclick="applyCoupon()">Apply</button>
+      </div>
+      <p class="delivery-note" id="deliveryNote">Enter PIN code for delivery note.</p>
+    </div>
+    <div class="cart-total" id="cartTotal"></div>
+    <div class="cart-actions">
+      <button class="btn secondary" type="button" onclick="printQuotation()">Print Quote</button>
+      <button class="btn primary" type="button" onclick="sendWhatsAppOrder()">WhatsApp Order</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay" onclick="closePanels()"></div>
+
+  <section class="quick-modal" id="quickModal" aria-label="Product quick view">
+    <div class="quick-box">
+      <button class="quick-close" type="button" onclick="closeQuickView()">×</button>
+      <div class="quick-image"><img id="quickImg" alt="Product image" onerror="imageFallback(this,'Product')"></div>
+      <div class="quick-info">
+        <p class="kicker" id="quickCat"></p>
+        <h2 id="quickName"></h2>
+        <p id="quickDesc"></p>
+        <div class="quick-price" id="quickPrice"></div>
+        <div class="variant-wrap" id="quickVariants"></div>
+        <div class="qty-control">
+          <button type="button" onclick="changeQuickQty(-1)">−</button><strong id="quickQty">1</strong><button type="button" onclick="changeQuickQty(1)">+</button>
+        </div>
+        <div class="quick-actions">
+          <button class="btn primary" type="button" onclick="addQuickToCart()">Add to Cart</button>
+          <button class="btn secondary" type="button" onclick="quickWhatsApp()">WhatsApp Inquiry</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wishlist-panel" id="wishlistPanel">
+    <div class="drawer-head">
+      <div><strong>Wishlist</strong><span>Saved products</span></div>
+      <button type="button" onclick="toggleWishlistPanel(false)">×</button>
+    </div>
+    <div class="drawer-body" id="wishlistItems"></div>
+  </aside>
+
+  <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+  <a class="wa-float" id="floatWhatsApp" target="_blank" rel="noopener">WhatsApp</a>
+  <div class="toast" id="toast"></div>
+
+  <section class="lead-modal" id="leadModal" aria-label="Special offer popup">
+    <div class="lead-box">
+      <button type="button" onclick="closeLeadModal()" aria-label="Close offer">×</button>
+      <p class="kicker">Special Offer</p>
+      <h2>Need help choosing lights?</h2>
+      <p>Share your room/site requirement on WhatsApp and get product suggestions with best available pricing.</p>
+      <form onsubmit="sendLeadMagnet(event)">
+        <input id="leadName" placeholder="Name" required>
+        <input id="leadMobile" placeholder="Mobile" required>
+        <select id="leadNeed"><option>Bedroom Lights</option><option>Balcony / Outdoor Lights</option><option>Café / Project Lights</option><option>Event / Festive Lights</option></select>
+        <button class="btn primary" type="submit">Get Suggestions</button>
+      </form>
+    </div>
+  </section>
+
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <strong class="footer-brand">Sudixon Brights</strong>
+        <p>Premium decorative lighting for homes, balconies, cafés, events, showrooms and outdoor spaces.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#products">Products</a><a href="#deals">Deals</a><a href="#costing">Budget Planner</a><a href="#quote">Quotation</a><a href="#advisor">Glow Advisor</a><a href="#faq">FAQ</a><a href="#bulk">Bulk Orders</a>
+      </div>
+      <div>
+        <h4>Policies</h4>
+        <a href="pages/shipping-policy.html">Shipping Policy</a><a href="pages/refund-policy.html">Return & Refund</a><a href="pages/privacy-policy.html">Privacy Policy</a>
+    <a href="pages/product.html">Product Detail Page</a>
+    <a href="pages/order-tracking.html">Order Tracking</a>
+    <a href="pages/admin.html">Admin Dashboard</a><a href="pages/crm.html">CRM Pipeline</a><a href="pages/quotation-pro.html">Quotation Pro</a><a href="pages/campaign.html">Campaign Builder</a><a href="pages/dealer.html">Dealer Inquiry</a><a href="pages/analytics.html">Analytics</a><a href="pages/inventory.html">Inventory</a><a href="pages/reviews.html">Reviews</a><a href="pages/seo-blog.html">SEO Blog Kit</a><a href="pages/social-content.html">Social Content</a><a href="pages/customer-portal.html">Customer Portal</a>
+    <a href="pages/invoice.html">Invoice Generator</a>
+    <a href="pages/shipping-labels.html">Shipping Labels</a>
+    <a href="pages/returns.html">Returns Desk</a>
+    <a href="pages/loyalty.html">Loyalty Manager</a>
+    <a href="pages/b2b-catalog.html">B2B Catalog</a>
+    <a href="pages/installation-scheduler.html">Installation Scheduler</a><a href="pages/terms-conditions.html">Terms</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p id="footerPhone">+91 8178958394</p>
+        <p id="footerEmail">hello@sudixonbrights.com</p>
+        <p>Pan India Delivery</p>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> Sudixon Brights. All rights reserved.</span><span>Visual Luxe storefront with beautiful lookbook, glow preview, omnichannel tools, invoices, loyalty, B2B and CRM.</span></div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/business-pro.js"></script>
+  <script src="assets/js/enterprise-suite.js"></script>
+  <script src="assets/js/automation-pro.js"></script>
+  <script src="assets/js/omnichannel.js"></script>
+  <script src="assets/js/visual-luxe.js"></script>
+</body>
+</html>

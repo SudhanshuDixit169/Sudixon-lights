@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dealer, reseller and distributor inquiry page for Sudixon Brights.">
+  <title>Dealer Inquiry | Sudixon Brights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="announcement"><span>Sudixon Brights Enterprise Growth Suite</span><span>WhatsApp: +91 8178958394</span></div>
+  <header class="site-header">
+    <a class="brand" href="../index.html"><img src="../images/Sudixon_logo7.png" alt="Sudixon Brights" onerror="this.style.display='none'"><span><strong>Sudixon Brights</strong><small>Luxury Decorative Lighting</small></span></a>
+    <nav class="main-nav"><a href="../index.html#products">Products</a><a href="quotation-pro.html">Quotation Pro</a><a href="crm.html">CRM</a><a href="campaign.html">Campaign</a><a href="dealer.html">Dealer</a></nav>
+    <div class="header-actions"><a class="cart-open" href="../index.html#products">Shop</a></div>
+  </header>
+  
+  <main>
+    <section class="page-hero"><p class="kicker">Dealer / Franchise Inquiry</p><h1>Grow with <em>Sudixon Brights</em></h1><p class="lead">A dedicated inquiry page for dealers, distributors, resellers, event decorators and project suppliers.</p></section>
+    <section class="page-wrap"><div class="page-grid">
+      <div class="panel"><h2>Partner Inquiry</h2><form onsubmit="sendDealerInquiry(event)" class="contact-form"><input id="dealerName" placeholder="Name / Firm Name" required><input id="dealerMobile" placeholder="Mobile" required><input id="dealerCity" placeholder="City / State" required><select id="dealerType"><option>Dealer / Retailer</option><option>Distributor</option><option>Interior Designer</option><option>Event Decorator</option><option>Project Contractor</option></select><textarea id="dealerMsg" placeholder="Monthly requirement, product interest, market area" required></textarea><button class="btn primary" type="submit">Send Dealer Inquiry</button></form></div>
+      <div class="panel"><h2>Why Partner?</h2><ul class="feature-list"><li>Decorative lighting catalogue support</li><li>Bulk/project pricing inquiry flow</li><li>WhatsApp based order coordination</li><li>Festival and event product focus</li><li>CRM record saved locally for follow-up</li></ul></div>
+      <div class="full-panel dealer-steps"><div><strong>Step 1</strong><span>Submit business and city details.</span></div><div><strong>Step 2</strong><span>Share expected product categories and monthly requirement.</span></div><div><strong>Step 3</strong><span>Finalize catalogue, pricing, delivery and payment terms on WhatsApp.</span></div></div>
+    </div></section>
+  </main>
+
+  <footer><div class="footer-bottom"><span>© <span id="year"></span> Sudixon Brights</span><span>Dealer Inquiry</span></div></footer>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/products.js"></script>
+  <script src="../assets/js/enterprise-suite.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  
+<script>
+function sendDealerInquiry(e){e.preventDefault(); const C=window.STORE_CONFIG||{whatsappNumber:'918178958394'}; const data={name:dealerName.value,mobile:dealerMobile.value,city:dealerCity.value,type:dealerType.value,requirement:dealerMsg.value}; const msg=`Hi Sudixon Brights, I am interested in partnership/dealer inquiry.\nName/Firm: ${data.name}\nMobile: ${data.mobile}\nCity/State: ${data.city}\nPartner Type: ${data.type}\nRequirement: ${data.requirement}`; if(window.saveEnterpriseRecord) saveEnterpriseRecord('dealer_lead',data); window.open(`https://wa.me/${C.whatsappNumber}?text=${encodeURIComponent(msg)}`,'_blank'); e.target.reset();}
+</script>
+
+</body>
+</html>

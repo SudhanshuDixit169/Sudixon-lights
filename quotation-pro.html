@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create professional Sudixon Brights lighting quotations with editable products, GST and WhatsApp sharing.">
+  <title>Quotation Pro | Sudixon Brights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="announcement"><span>Sudixon Brights Enterprise Growth Suite</span><span>WhatsApp: +91 8178958394</span></div>
+  <header class="site-header">
+    <a class="brand" href="../index.html"><img src="../images/Sudixon_logo7.png" alt="Sudixon Brights" onerror="this.style.display='none'"><span><strong>Sudixon Brights</strong><small>Luxury Decorative Lighting</small></span></a>
+    <nav class="main-nav"><a href="../index.html#products">Products</a><a href="quotation-pro.html">Quotation Pro</a><a href="crm.html">CRM</a><a href="campaign.html">Campaign</a><a href="dealer.html">Dealer</a></nav>
+    <div class="header-actions"><a class="cart-open" href="../index.html#products">Shop</a></div>
+  </header>
+  
+  <main>
+    <section class="page-hero">
+      <p class="kicker">Quotation Pro</p>
+      <h1>Create editable <em>lighting quotation</em></h1>
+      <p class="lead">Prepare a professional customer quotation with line items, GST, discount, notes and print/PDF support.</p>
+    </section>
+    <section class="page-wrap">
+      <div class="page-grid">
+        <div class="panel">
+          <h2>Customer Details</h2>
+          <div class="form-grid small"><input id="qName" class="quote-input" placeholder="Customer Name"><input id="qMobile" class="quote-input" placeholder="Mobile"></div>
+          <div class="form-grid small"><input id="qCity" class="quote-input" placeholder="City / Site"><input id="qRef" class="quote-input" placeholder="Quote Ref. SBQ-001"></div>
+          <textarea id="qNotes" class="quote-input" placeholder="Notes / delivery terms" rows="4">Prices are indicative and subject to stock confirmation. Delivery, installation and customization will be confirmed on WhatsApp.</textarea>
+        </div>
+        <div class="panel">
+          <h2>Add Product</h2>
+          <label class="muted">Product<select id="qProduct" class="quote-input"></select></label><br><br>
+          <div class="form-grid small"><input id="qQty" class="quote-input" type="number" value="1" min="1"><input id="qCustomRate" class="quote-input" type="number" placeholder="Custom rate optional"></div><br>
+          <button class="btn primary" onclick="addQuoteItem()">Add Item</button>
+          <button class="btn secondary" onclick="addCustomQuoteItem()">Add Custom Item</button>
+        </div>
+        <div class="panel full-panel">
+          <h2>Quotation Items</h2>
+          <table class="quote-table"><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th><th></th></tr></thead><tbody id="quoteRows"></tbody></table>
+          <div class="quote-summary">
+            <label>Discount % <input id="quoteDiscount" type="number" value="5" oninput="renderQuote()"></label>
+            <label>GST % <input id="quoteGst" type="number" value="18" oninput="renderQuote()"></label>
+            <div><span>Subtotal</span><strong id="quoteSubtotal">₹0</strong></div>
+            <div><span>Discount</span><strong id="quoteDiscountAmt">₹0</strong></div>
+            <div><span>GST</span><strong id="quoteGstAmt">₹0</strong></div>
+            <div class="grand"><span>Total</span><strong id="quoteGrand">₹0</strong></div>
+          </div>
+          <div class="inline-actions no-print"><button class="btn primary" onclick="printQuotationPro()">Print / Save PDF</button><button class="btn secondary" onclick="sendQuoteProWhatsApp()">Send on WhatsApp</button><button class="btn secondary" onclick="clearQuotePro()">Clear</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="footer-bottom"><span>© <span id="year"></span> Sudixon Brights</span><span>Quotation Pro</span></div></footer>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/products.js"></script>
+  <script src="../assets/js/enterprise-suite.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  
+<script>
+const Cfg = window.STORE_CONFIG || {currency:'₹', whatsappNumber:'918178958394'};
+const qMoney = n => `${Cfg.currency || '₹'}${Number(n||0).toLocaleString('en-IN')}`;
+let quoteItems = JSON.parse(localStorage.getItem('sudixon_quote_items') || '[]');
+function qInit(){
+  const sel=document.getElementById('qProduct');
+  sel.innerHTML=(window.PRODUCTS||[]).map(p=>`<option value="${p.id}">${p.name} - ${qMoney(p.price)}</option>`).join('');
+  renderQuote();
+}
+function addQuoteItem(){
+  const p=(window.PRODUCTS||[]).find(x=>x.id===document.getElementById('qProduct').value); if(!p) return;
+  const qty=Math.max(1,Number(document.getElementById('qQty').value||1));
+  const rate=Number(document.getElementById('qCustomRate').value||p.price);
+  quoteItems.push({name:p.name, qty, rate}); saveQuote(); renderQuote();
+}
+function addCustomQuoteItem(){
+  const name=prompt('Enter custom item name'); if(!name) return;
+  const qty=Number(prompt('Qty','1')||1); const rate=Number(prompt('Rate','0')||0);
+  quoteItems.push({name, qty, rate}); saveQuote(); renderQuote();
+}
+function saveQuote(){localStorage.setItem('sudixon_quote_items',JSON.stringify(quoteItems));}
+function renderQuote(){
+  document.getElementById('quoteRows').innerHTML=quoteItems.map((it,i)=>`<tr><td><input value="${it.name}" onchange="quoteItems[${i}].name=this.value;saveQuote();renderQuote()"></td><td><input type="number" value="${it.qty}" onchange="quoteItems[${i}].qty=Number(this.value);saveQuote();renderQuote()"></td><td><input type="number" value="${it.rate}" onchange="quoteItems[${i}].rate=Number(this.value);saveQuote();renderQuote()"></td><td>${qMoney(it.qty*it.rate)}</td><td><button class="small-btn" onclick="quoteItems.splice(${i},1);saveQuote();renderQuote()">×</button></td></tr>`).join('') || '<tr><td colspan="5" class="muted">No items added.</td></tr>';
+  const subtotal=quoteItems.reduce((s,i)=>s+i.qty*i.rate,0); const discPct=Number(document.getElementById('quoteDiscount').value||0); const gstPct=Number(document.getElementById('quoteGst').value||0); const disc=Math.round(subtotal*discPct/100); const gst=Math.round((subtotal-disc)*gstPct/100); const grand=subtotal-disc+gst;
+  document.getElementById('quoteSubtotal').textContent=qMoney(subtotal); document.getElementById('quoteDiscountAmt').textContent=qMoney(disc); document.getElementById('quoteGstAmt').textContent=qMoney(gst); document.getElementById('quoteGrand').textContent=qMoney(grand);
+}
+function quoteText(){ const lines=quoteItems.map((i,idx)=>`${idx+1}. ${i.name} | Qty ${i.qty} | Rate ${qMoney(i.rate)} | Amount ${qMoney(i.qty*i.rate)}`).join('\n'); return `Sudixon Brights Quotation\nCustomer: ${document.getElementById('qName').value||'-'}\nMobile: ${document.getElementById('qMobile').value||'-'}\nCity/Site: ${document.getElementById('qCity').value||'-'}\nRef: ${document.getElementById('qRef').value||'-'}\n\n${lines}\n\nTotal: ${document.getElementById('quoteGrand').textContent}\nNotes: ${document.getElementById('qNotes').value}`; }
+function printQuotationPro(){ window.print(); }
+function sendQuoteProWhatsApp(){ window.open(`https://wa.me/${Cfg.whatsappNumber}?text=${encodeURIComponent(quoteText())}`,'_blank'); if(window.saveEnterpriseRecord) saveEnterpriseRecord('quotation_pro',{name:document.getElementById('qName').value,mobile:document.getElementById('qMobile').value,city:document.getElementById('qCity').value,details:quoteText()}); }
+function clearQuotePro(){ if(confirm('Clear quotation items?')){ quoteItems=[]; saveQuote(); renderQuote(); } }
+document.addEventListener('DOMContentLoaded',qInit);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WhatsApp campaign builder for Sudixon Brights offers and lighting promotions.">
+  <title>Campaign Builder | Sudixon Brights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="announcement"><span>Sudixon Brights Enterprise Growth Suite</span><span>WhatsApp: +91 8178958394</span></div>
+  <header class="site-header">
+    <a class="brand" href="../index.html"><img src="../images/Sudixon_logo7.png" alt="Sudixon Brights" onerror="this.style.display='none'"><span><strong>Sudixon Brights</strong><small>Luxury Decorative Lighting</small></span></a>
+    <nav class="main-nav"><a href="../index.html#products">Products</a><a href="quotation-pro.html">Quotation Pro</a><a href="crm.html">CRM</a><a href="campaign.html">Campaign</a><a href="dealer.html">Dealer</a></nav>
+    <div class="header-actions"><a class="cart-open" href="../index.html#products">Shop</a></div>
+  </header>
+  
+  <main>
+    <section class="page-hero"><p class="kicker">Campaign Builder</p><h1>Create WhatsApp <em>marketing campaigns</em></h1><p class="lead">Generate ready-to-send campaign copy for festivals, room makeovers, cafés, bulk orders and clearance sales.</p></section>
+    <section class="page-wrap"><div class="page-grid">
+      <div class="panel tool-panel"><label>Campaign Type<select id="campaignType"><option>Festive Decoration Offer</option><option>Bedroom Makeover Offer</option><option>Balcony & Terrace Lights</option><option>Cafe / Restaurant Bulk Deal</option><option>Clearance Sale</option></select></label><label>Discount / Offer<input id="campaignOffer" value="10% OFF + Free Shipping Above ₹999"></label><label>Target Audience<input id="campaignAudience" value="Delhi NCR customers"></label><label>Featured Product<select id="campaignProduct"></select></label><button class="btn primary" onclick="generateCampaignCopy()">Generate Campaign</button></div>
+      <div class="panel result-panel"><p class="kicker">Campaign Copy</p><textarea id="campaignResult" readonly></textarea><div class="inline-actions"><button class="btn secondary" onclick="copyCampaignText()">Copy Text</button><button class="btn primary" onclick="sendCampaignWhatsApp()">Send WhatsApp</button></div></div>
+      <div class="panel full-panel"><h2>Campaign Tips</h2><div class="dealer-steps"><div><strong>1. Use One Offer</strong><span>Keep one clear discount or bundle instead of too many messages.</span></div><div><strong>2. Add Deadline</strong><span>Use “valid till tonight” or “limited stock” only when actually true.</span></div><div><strong>3. Follow Up</strong><span>Save interested customers in CRM and follow up with catalogue/photos.</span></div></div></div>
+    </div></section>
+  </main>
+
+  <footer><div class="footer-bottom"><span>© <span id="year"></span> Sudixon Brights</span><span>Campaign Builder</span></div></footer>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/products.js"></script>
+  <script src="../assets/js/enterprise-suite.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  
+</body>
+</html>
